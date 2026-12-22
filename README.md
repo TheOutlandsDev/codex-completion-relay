@@ -14,6 +14,13 @@ An independent prototype for [Codex #67669](https://github.com/openai/codex/issu
 | SSH-backed Desktop project | A completed turn was observable while the Dot actively waited. | No unattended wake tested. |
 | Hosted Dot wake after the caller exits | Not tested. | Requires supported native delivery. |
 
+## Review in one command
+
+Run `python3 -B demo.py` for an offline demo of one simulated wake, no
+additional wake on replay, and no wake after opt-out. See the
+[reviewer guide](REVIEWING.md) for expected output, the Rust tests, and the
+live acceptance checklist.
+
 ## Run the tests
 
 Requires Python 3.10+; no Python dependencies or network needed for tests.
