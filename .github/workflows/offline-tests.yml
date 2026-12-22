@@ -16,7 +16,7 @@ jobs:
     env:
       GIT_TERMINAL_PROMPT: "0"
     steps:
-      - name: Fetch public source anonymously and run tests
+      - name: Fetch public source anonymously and run Python and Rust tests
         shell: bash
         run: |
           set -euo pipefail
@@ -30,3 +30,6 @@ jobs:
           cd "$src"
           python3 --version
           python3 -B test_all.py
+          rustc --version
+          rustc --edition=2021 -D warnings --test rust-contract/admission.rs -o "$src/admission-tests"
+          "$src/admission-tests"
