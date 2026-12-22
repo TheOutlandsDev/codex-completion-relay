@@ -8,3 +8,13 @@ This is an offline acceptance model, not a platform hook or a real dispatch path
 4. Task IDs eventually map to an owner-approved file/path scope and test command. The effect from this model is just a task ID, never a command, GitHub write, process restart, or unattended next turn.
 
 Run `python3 -B test_all.py`. The temporary SQLite fixtures cover local restart, eight concurrent deliveries and reservations, revocation, a newer manual turn, expiry, and incorrect source binding. Real completion-to-wake latency must be measured at Desktop emission, hosted receipt, and Dot start separately when native delivery exists. These tests make no such latency claim.
+
+## Uncertain admission and reconciliation
+
+Use one persistent, unique request ID for a reservation. Write it before the first
+send. If the reply is lost, reconcile through a scoped, read-only request-ID
+lookup and recover the already admitted turn ID. A timeout, missing record, or
+wrong-scope response is not a license to resend. The mock conservatively leaves
+such attempts unresolved for review. The actual adapter would need an official
+admission receipt or idempotent lookup and a server-side expected-turn guard.
+No real Desktop recovery behavior is inferred from these four offline tests.
