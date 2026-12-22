@@ -20,7 +20,10 @@ temporary SQLite database. It doesn't start or reserve a follow-up task.
 python3 -B test_all.py
 ```
 
-This covers the Python receipt, coordination, and lost-response paths. For the
+This covers the Python receipt, coordination, lost-response, and priority
+selection paths. See [scheduler integration](INTEGRATION.md) for the
+completion-to-selection fixture, and [scheduling](SCHEDULING.md) for the
+proposed policy. For the
 separate Rust contract fixture, run the following on Linux with Rust installed:
 
 ```sh
