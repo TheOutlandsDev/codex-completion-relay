@@ -1,0 +1,32 @@
+name: Offline tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  linux:
+    name: Linux offline suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Fetch public source anonymously and run tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          src="$(mktemp -d "$RUNNER_TEMP/completion-relay.XXXXXX")"
+          git -C "$src" init -q
+          git -C "$src" -c credential.helper= -c http.extraHeader= fetch --quiet --depth=1 --no-tags \
+            https://github.com/TheOutlandsDev/codex-completion-relay.git "$GITHUB_SHA"
+          git -C "$src" -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$src"
+          python3 --version
+          python3 -B test_all.py
